@@ -41,10 +41,21 @@ json.loads(pathlib.Path("src/opnsense/version/cliproxyapi").read_text())
 print("XML/JSON OK")
 PY
 
-# 5. Fetch both upstream FreeBSD binaries and stage the package
+# 5. Fetch Go binaries, build cliproxy-rs on FreeBSD, and stage the package
 sh scripts/fetch-binaries.sh
+sh scripts/build-cliproxy-rs.sh
 sh scripts/build-pkg.sh
 ```
+
+Notes for contributors:
+- The management console calls the proxy's `/v8/management` API server-side via
+  `ManagementClient`; never send the management key to the browser.
+- Read JSON/YAML request bodies from `Request` without the `'string'` filter (it
+  HTML-escapes quotes and corrupts JSON).
+- Keep OAuth provider lists, CLI flags and `Capabilities` in sync per variant (`main`,
+  `plus`, `rs`). Unknown v8 API routes on `rs` should fail gracefully.
+- `scripts/build-cliproxy-rs.sh` needs Rust >= 1.88, cmake, clang/libclang (bindgen) and
+  perl on FreeBSD; CI installs these packages and builds in a FreeBSD 14.2 VM.
 
 ## Pull Request Checklist
 

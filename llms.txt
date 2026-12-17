@@ -1,17 +1,29 @@
 OPNsense CLIProxyAPI (`os-cliproxyapi`)
 ======================================
 
-Native OPNsense plugin for running CLIProxyAPI (router-for-me) or CLIProxyAPIPlus
-(kaitranntt fork) as an AI API gateway on the firewall.
+Native OPNsense plugin for running CLIProxyAPI (router-for-me), CLIProxyAPIPlus
+(kaitranntt fork) or cliproxy-rs (vayungodara Rust rewrite) as an AI API gateway on
+the firewall.
 
-- Package: os-cliproxyapi (FreeBSD:14:amd64, OPNsense 25.1+)
-- Menu: Services -> CLIProxyAPI (Overview, API Keys, Providers & Auth, Settings,
-  Diagnostics & Logs)
-- Binaries: /usr/local/bin/cliproxyapi and /usr/local/bin/cliproxyapi-plus
+- Package: os-cliproxyapi 1.1.0 (FreeBSD:14:amd64, OPNsense 25.1+)
+- Menu: Services -> CLIProxyAPI
+  - Overview, Providers, OAuth & Credentials, API Keys, Advanced Config, Settings,
+    Diagnostics & Logs
+- Binaries: /usr/local/bin/cliproxyapi, /usr/local/bin/cliproxyapi-plus,
+  /usr/local/bin/cliproxy-rs (variant selected in Settings)
 - Config: /usr/local/etc/cliproxyapi/config.yaml (config-version: 8) or custom path
 - Auth dir: /var/db/cliproxyapi/auths
 - Service: rc.d cliproxyapi via configd; syslog tag cliproxyapi
+- Management console: server-side calls to /v8/management using management.secret-key;
+  providers (api-keys), OAuth+credentials (including manual callback paste/SIWC),
+  model aliases, raw YAML and config-path console, plugins/store, logs, usage.
+- Capabilities: main/plus = Go v8.1.x; rs = cliproxy-rs targeting v8.0.35 (no pprof,
+  no release media relay, no Copilot/Google Ultra/Plus-only OAuth, partial plugins;
+  latest-version via GitHub; soonest-reset routing option).
+- Built-in dashboard: /management.html on the proxy port (embedded in cliproxy-rs,
+  downloadable control panel for Go variants).
 - Install: bootstrap opnsense-packages and `pkg install os-cliproxyapi`
 - Docs: README.md, docs/CONFIGURATION.md
 - Upstreams: https://github.com/router-for-me/CLIProxyAPI
   https://github.com/kaitranntt/CLIProxyAPIPlus
+  https://github.com/vayungodara/cliproxy-rs

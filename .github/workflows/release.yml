@@ -68,7 +68,7 @@ jobs:
           usesh: true
           prepare: |
             env ASSUME_ALWAYS_YES=yes pkg bootstrap >/dev/null 2>&1 || true
-            pkg install -y curl ca_root_nss cmake perl5 rust
+            pkg install -y curl ca_root_nss git cmake perl5 rust
             for p in llvm21 llvm20 llvm19 llvm18 llvm17 llvm; do
               if pkg install -y "$p" >/dev/null 2>&1; then
                 echo "installed $p"
