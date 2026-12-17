@@ -21,6 +21,18 @@ class OAuthProviders
         ];
     }
 
+    public static function rs(): array
+    {
+        $allowed = ['claude', 'codex', 'codex-device', 'antigravity', 'kimi', 'kimi-ai', 'xai', 'devin', 'meta'];
+        $out = [];
+        foreach (self::common() as $item) {
+            if (in_array($item['id'], $allowed, true)) {
+                $out[] = $item;
+            }
+        }
+        return $out;
+    }
+
     public static function plusOnly(): array
     {
         return [
@@ -43,7 +55,14 @@ class OAuthProviders
 
     public static function forVariant(string $variant): array
     {
-        return $variant === 'plus' ? array_merge(self::common(), self::plusOnly()) : self::common();
+        $variant = Capabilities::normalizeVariant($variant);
+        if ($variant === 'plus') {
+            return array_merge(self::common(), self::plusOnly());
+        }
+        if ($variant === 'rs') {
+            return self::rs();
+        }
+        return self::common();
     }
 
     public static function isAllowed(string $variant, string $provider): bool

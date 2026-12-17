@@ -151,6 +151,59 @@ The plugin does not overwrite custom files. Everything in the upstream v8 schema
 including `oauth.providers`, nested `server` options, `discovery`, `kv-store`, `plugins`,
 and per-credential settings.
 
+## Management API console (in-GUI)
+
+The OPNsense console proxies the proxy's own `/v8/management` API server-side. Requirements:
+
+1. Set **Management Secret Key** in Settings (use **Generate Management Key** or any strong value) and **Save & Apply**.
+2. Keep the service running with the configured bind host/port.
+3. `management.allow-remote` can stay off — the plugin calls from the firewall itself, including loopback when bound to `0.0.0.0`/wildcard.
+
+The management key is never sent to the browser. All browser requests go through OPNsense ACL-protected `/api/cliproxyapi/management/*` endpoints.
+
+| GUI page | Management API routes used |
+| --- | --- |
+| Overview | `GET /config/server/port`, `GET /credentials`, `GET /config/api-keys`, `GET /server/latest-version` (GitHub fallback per variant), `GET /v1/models` health test |
+| Providers | `GET/PUT/DELETE /config/api-keys/<provider>`, `GET/PUT /config/oauth/model-alias`, `GET /routing/model-definitions/<channel>` |
+| OAuth & Credentials | `GET /oauth/auth-url`, `GET /oauth/status`, `DELETE /oauth/session`, `POST /oauth/callback`, `POST /oauth/siwc/bind`, `GET /credentials`, `PATCH /credentials/status`, `POST /credentials/refresh`, `POST /credentials/verify`, `DELETE /credentials`, `POST /credentials`, `GET /credentials/download`, `PATCH /credentials/fields`, `GET /credentials/models`, `POST /routing/cooldown/reset`, `POST /oauth/import?provider=vertex` |
+| API Keys | OPNsense model → template (`access.api-keys`) |
+| Advanced Config | `GET/PUT /config.yaml`, `GET/PUT/PATCH/DELETE /config/<path>`, `GET /plugins`, `DELETE /plugins/<id>`, `GET /plugins/store`, `POST /plugins/store/<id>/install` |
+| Diagnostics | `GET/DELETE /observability/logs`, `GET /observability/logs/errors`, `GET /observability/usage/api-keys` |
+
+The arbitrary `POST /requests/api-call` endpoint is intentionally not exposed in the GUI (it can call arbitrary URLs with stored credentials; use the Management API directly if required).
+
+### Variant capability matrix
+
+| Feature | `main` (Go) | `plus` (Go fork) | `rs` (Rust) |
+| --- | --- | --- | --- |
+| v8 config / credentials / client routes | yes | yes | yes (parity target v8.0.35) |
+| v8 Management API console | yes | yes | yes (except `server/latest-version`; UI falls back to GitHub) |
+| Provider API key groups | all | all | all listed providers |
+| OAuth login providers | Claude, Codex, Antigravity, Kimi, xAI, Copilot, Devin, Meta, Google Ultra | main + Qoder, Cursor, Kiro, GitLab, iFlow, Kilo, CodeBuddy, GitHub Copilot, etc. | Claude, Codex, Antigravity, Kimi, xAI, Devin, Meta only |
+| pprof endpoint | yes | yes | no (settings omitted/preserved-but-ignored) |
+| WebRTC live media relay | in Go build | in Go build | absent from standard release build |
+| Plugins / plugin store | full | full | partial |
+| Newer Go v8.0.36+ settings | yes | yes | accepted + preserved, mostly ignored |
+| Built-in dashboard | downloadable panel at `/management.html` | downloadable panel | embedded at `/management.html` |
+| Routing strategies | round-robin, weighted-round-robin, fill-first | same | same + `soonest-reset` (default when unset; template pins `round-robin` unless `rs`) |
+
+`cliproxy-rs` is compiled from source for FreeBSD (no upstream FreeBSD release). Settings it ignores are still valid YAML and survive reloads; the Settings page lists them in the capability warning and omits `pprof` from generated YAML for `rs`.
+
+### Built-in dashboard vs OPNsense console
+
+`cliproxy-rs` embeds a full dashboard at `http://<host>:<port>/management.html`; Go variants can serve a downloaded control panel at the same path. The Overview page includes a link when the control panel is enabled. Access from another machine requires the proxy bound beyond loopback, `management.allow-remote: true`, a firewall rule and the management key (or use an SSH tunnel).
+
+If you want the built-in dashboard to be the source of truth, switch **Config Mode** to **Custom** (e.g. `/usr/local/etc/cliproxyapi/config.custom.yaml`) so OPNsense template reloads do not overwrite its edits. In **Managed** mode, edits made through the built-in dashboard or raw YAML editor persist until the next **Save & Apply**/template reload, which regenerates `config.yaml` from the OPNsense model.
+
+### OAuth login helper and manual callback
+
+The OAuth page uses the v8 Management API first:
+
+- **Start OAuth Login** calls `GET /oauth/auth-url?provider=<id>&is_webui=true`, shows the URL/device code/state, and polls `GET /oauth/status`.
+- **Manual callback** accepts the full callback URL from the browser address bar (even if the loopback page did not load) and posts it to `POST /oauth/callback` (`redirect_url`). This also handles SIWC bind callbacks.
+- **Cancel Login** calls `DELETE /oauth/session`.
+- **CLI login helper** remains available as a fallback (`--<provider>-login --no-browser`, output in `/var/log/cliproxyapi/oauth-login.log`) for Plus-only providers and `codex-device`; provider mapping is gated per variant (`rs` rejects Copilot, Google Ultra and Plus-only providers).
+
 ## OAuth credentials and login helper
 
 - CLIProxyAPI stores OAuth credential JSON files in `oauth.auth-dir`

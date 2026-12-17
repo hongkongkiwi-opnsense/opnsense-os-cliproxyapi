@@ -4,6 +4,52 @@ All notable changes to `os-cliproxyapi` are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- **Third variant `rs` (`vayungodara/cliproxy-rs`)**: FreeBSD amd64 Rust binary compiled from
+  source in CI (`scripts/build-cliproxy-rs.sh`), bundled as `/usr/local/bin/cliproxy-rs`,
+  selectable in Settings alongside `main` and `plus`; evidence/versions in
+  `/usr/local/share/cliproxyapi/upstream-versions.json`.
+- **Capability matrix** (`OPNsense\CliProxyApi\Capabilities`) surfaced in Overview, Settings
+  and OAuth pages: per-variant limitations, supported routing strategies, OAuth providers,
+  feature flags, hidden/marked unsupported fields (e.g. pprof on `rs`), and GitHub release
+  fallback for `server/latest-version` on `rs`. Config template pins `round-robin` for
+  non-`rs` when `soonest-reset` is selected and omits `pprof` on `rs`.
+- **OPNsense-native v8 Management API console** via `ManagementClient` + `ManagementController`
+  (server-side calls to `/v8/management` with the management secret, never exposed to browser):
+  - **Providers** page: per-provider `api-keys` group JSON editor with examples/templates for
+    openai-compatibility, claude, codex, gemini, interactions, vertex, xai, meta; provider
+    group save/delete; OAuth model alias editor (`oauth/model-alias`); live `/v1/models`
+    catalog and `/routing/model-definitions/<channel>` viewer.
+  - **OAuth & Credentials** page: v8 OAuth start/status/cancel, headless callback URL paste
+    (`oauth/callback`), SIWC bind; rich credentials table from `/credentials` (status,
+    disable/enable, refresh one/all, verify inference, reset cooldown, models, metadata
+    fields, download JSON, upload JSON, Vertex multipart import, delete/delete all);
+    CLI login helper fallback retained with per-variant gating.
+  - **Advanced Config** page: raw config.yaml load/save/download (`/config.yaml`), generic
+    v8 config-path console (`GET/PUT/PATCH/DELETE /config/<path>`), plugin list/delete and
+    plugin store list/install.
+  - **Diagnostics & Logs** additions: app logs API with clear, error-log listing,
+    usage-by-API-key counters, latest upstream release check, management API connectivity
+    banner/cards.
+  - **Overview** additions: management API/credentials/provider-group summary cards,
+    capability limitation box, client connection endpoints and copyable snippets for Claude
+    Code, Codex CLI, OpenAI SDK and OpenCode, built-in `/management.html` dashboard link.
+- Management status banner everywhere, Settings management-key generator button, plus
+  hidden unsupported fields via JS capability application.
+- Updated docs: README, `docs/CONFIGURATION.md` management console/variant matrix/dashboard
+  guidance, AGENTS invariants, expanded PHP/XML/tooling tests.
+
+### Changed
+- Menu now exposes **Overview, Providers, OAuth & Credentials, API Keys, Advanced Config,
+  Settings, Diagnostics & Logs** (previous OAuth/Providers URL repurposed: OAuth flows now
+  live at `/ui/cliproxyapi/index/auth`, upstream API keys at `.../providers`).
+- Build workflow installs FreeBSD Rust + cmake + perl + llvm/libclang, adds swap, builds
+  the Rust binary, and raises build timeout for the BoringSSL-backed cliproxy-rs compile.
+- Package metadata/description now covers all three variants; deploy/uninstall handle
+  `cliproxy-rs` binary, licenses/NOTICE and version metadata.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

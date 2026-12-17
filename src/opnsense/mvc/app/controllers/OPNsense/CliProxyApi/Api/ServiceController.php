@@ -4,6 +4,7 @@ namespace OPNsense\CliProxyApi\Api;
 
 use OPNsense\Base\ApiMutableModelControllerBase;
 use OPNsense\Core\Backend;
+use OPNsense\CliProxyApi\Capabilities;
 use OPNsense\CliProxyApi\ClientKey;
 use OPNsense\CliProxyApi\General;
 use OPNsense\CliProxyApi\OAuthProviders;
@@ -46,11 +47,10 @@ class ServiceController extends ApiMutableModelControllerBase
             }
         }
 
-        $variant = (string)$g->variant === 'plus' ? 'plus' : 'main';
+        $variant = Capabilities::normalizeVariant((string)$g->variant);
         $scheme = (string)$g->tls_enable === '1' ? 'https' : 'http';
         $host = trim((string)$g->bind_host);
         $port = (int)$g->port;
-        $displayHost = ($host === '' || $host === '0.0.0.0' || $host === '::' || $host === '*') ? '127.0.0.1' : $host;
 
         return [
             'ok' => true,
@@ -58,11 +58,12 @@ class ServiceController extends ApiMutableModelControllerBase
             'running' => !empty($stats['running']),
             'pid' => isset($stats['pid']) ? (string)$stats['pid'] : '',
             'variant' => $variant,
-            'variant_label' => $variant === 'plus' ? 'CLIProxyAPIPlus' : 'CLIProxyAPI',
+            'variant_label' => Capabilities::label($variant),
             'binary' => isset($stats['binary']) && $stats['binary'] !== ''
                 ? (string)$stats['binary']
-                : ($variant === 'plus' ? '/usr/local/bin/cliproxyapi-plus' : '/usr/local/bin/cliproxyapi'),
+                : Capabilities::binaryPath($variant),
             'versions' => is_array($stats['versions'] ?? null) ? $stats['versions'] : [],
+            'capabilities' => Capabilities::forVariant($variant),
             'port' => $port,
             'bind_host' => $host,
             'endpoint' => $scheme . '://' . $this->localHost() . ':' . $port,
@@ -72,6 +73,10 @@ class ServiceController extends ApiMutableModelControllerBase
             'auth_files' => isset($stats['auth_files']) ? (int)$stats['auth_files'] : 0,
             'client_keys' => $enabledKeys,
             'tls' => (string)$g->tls_enable === '1',
+            'management_configured' => trim((string)$g->management_secret_key) !== '',
+            'management_allow_remote' => (string)$g->management_allow_remote === '1',
+            'panel_path' => '/management.html',
+            'panel_available' => (string)$g->management_disable_control_panel !== '1',
         ];
     }
 

@@ -57,7 +57,7 @@ jobs:
   build-freebsd-pkg:
     runs-on: ubuntu-latest
     needs: [test-plugin]
-    timeout-minutes: 35
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -67,9 +67,29 @@ jobs:
           release: "14.2"
           usesh: true
           prepare: |
-            pkg install -y curl ca_root_nss
+            env ASSUME_ALWAYS_YES=yes pkg bootstrap >/dev/null 2>&1 || true
+            pkg install -y curl ca_root_nss cmake perl5 rust
+            for p in llvm21 llvm20 llvm19 llvm18 llvm17 llvm; do
+              if pkg install -y "$p" >/dev/null 2>&1; then
+                echo "installed $p"
+                break
+              fi
+            done
           run: |
+            # cliproxy-rs compiles BoringSSL + links; add swap and limit parallelism
+            dd if=/dev/zero of=/usr/swap0 bs=1m count=4096 >/dev/null 2>&1 || true
+            chmod 0600 /usr/swap0 || true
+            swapon /usr/swap0 || true
+            export CARGO_BUILD_JOBS=2
+            LIBCLANG=$(find /usr/local -name 'libclang.so' -o -name 'libclang.so.*' 2>/dev/null | head -n 1 || true)
+            if [ -n "$LIBCLANG" ]; then
+              echo "LIBCLANG_PATH=$(dirname "$LIBCLANG")"
+              export LIBCLANG_PATH="$(dirname "$LIBCLANG")"
+            fi
+            rustc --version || true
+            cargo --version || true
             sh ./scripts/fetch-binaries.sh
+            sh ./scripts/build-cliproxy-rs.sh
             sh ./scripts/build-pkg.sh
             ls -lh dist/
       - name: Upload build artifacts

@@ -8,7 +8,7 @@ requests are welcome.
 | Path | Description |
 | --- | --- |
 | `src/etc/` | `rc.d`, boot syshook and `plugins.inc.d` service/syslog hooks. |
-| `src/opnsense/mvc/` | MVC models, API controllers, forms, Volt UI, library classes. |
+| `src/opnsense/mvc/` | MVC models, API controllers (`General`, `ClientKey`, `Service`, `Management`), forms, Volt UI, library classes (`ManagementClient`, `Capabilities`, `OAuthProviders`, `ProviderCatalog`). |
 | `src/opnsense/scripts/OPNsense/CliProxyApi/` | Config apply, service runner, stats, logs, OAuth login and auth-file helpers. |
 | `src/opnsense/service/` | `actions.d` configd actions, Jinja templates, Syslog filter. |
 | `src/opnsense/www/js/widgets/` | Dashboard widget + metadata. |

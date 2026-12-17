@@ -8,8 +8,12 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 if [ ! -f "$REPO_ROOT/dist/cliproxyapi-freebsd-amd64" ] || [ ! -f "$REPO_ROOT/dist/cliproxyapi-plus-freebsd-amd64" ]; then
-    echo "==> Binaries missing; fetching upstream FreeBSD releases..."
+    echo "==> Go binaries missing; fetching upstream FreeBSD releases..."
     sh "$REPO_ROOT/scripts/fetch-binaries.sh"
+fi
+if [ ! -f "$REPO_ROOT/dist/cliproxy-rs-freebsd-amd64" ]; then
+    echo "ERROR: dist/cliproxy-rs-freebsd-amd64 missing. Run scripts/build-cliproxy-rs.sh on FreeBSD (or use the published .pkg)." >&2
+    exit 1
 fi
 
 CTL_DIR="$(mktemp -d /tmp/cliproxyapi-deploy.XXXXXX)"
@@ -25,6 +29,7 @@ echo "==> Installing binaries..."
 ssh $SSH_OPTS "$HOST" "mkdir -p /usr/local/bin /usr/local/share/cliproxyapi /usr/local/share/examples/cliproxyapi /usr/local/share/doc/cliproxyapi"
 scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/cliproxyapi-freebsd-amd64" "$HOST:/usr/local/bin/cliproxyapi"
 scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/cliproxyapi-plus-freebsd-amd64" "$HOST:/usr/local/bin/cliproxyapi-plus"
+scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/cliproxy-rs-freebsd-amd64" "$HOST:/usr/local/bin/cliproxy-rs"
 if [ -f "$REPO_ROOT/dist/cliproxyapi-config.example.yaml" ]; then
     scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/cliproxyapi-config.example.yaml" "$HOST:/usr/local/share/examples/cliproxyapi/config.example.yaml"
 fi
@@ -37,12 +42,26 @@ fi
 if [ -f "$REPO_ROOT/dist/LICENSE-CLIProxyAPIPlus" ]; then
     scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/LICENSE-CLIProxyAPIPlus" "$HOST:/usr/local/share/doc/cliproxyapi/LICENSE-CLIProxyAPIPlus"
 fi
+if [ -f "$REPO_ROOT/dist/LICENSE-cliproxy-rs" ]; then
+    scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/LICENSE-cliproxy-rs" "$HOST:/usr/local/share/doc/cliproxyapi/LICENSE-cliproxy-rs"
+fi
+if [ -f "$REPO_ROOT/dist/NOTICE-cliproxy-rs" ]; then
+    scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/NOTICE-cliproxy-rs" "$HOST:/usr/local/share/doc/cliproxyapi/NOTICE-cliproxy-rs"
+fi
+if [ -f "$REPO_ROOT/dist/cliproxy-rs-version.txt" ]; then
+    RS_TAG="$(tr -d ' \t\r\n' < "$REPO_ROOT/dist/cliproxy-rs-version.txt" 2>/dev/null || echo unknown)"
+    RS_VER="${RS_TAG#v}"
+    printf '{"main":"%s","plus":"%s","rs":"%s","main_tag":"v%s","plus_tag":"v%s","rs_tag":"%s"}\n' \
+        "${CLIPROXYAPI_VERSION:-unknown}" "${CLIPROXYAPIPLUS_VERSION:-unknown}" "$RS_VER" \
+        "${CLIPROXYAPI_VERSION:-unknown}" "${CLIPROXYAPIPLUS_VERSION:-unknown}" "$RS_TAG" > "$REPO_ROOT/dist/upstream-versions.json" 2>/dev/null || true
+fi
 
 echo "==> Setting permissions and registering plugin..."
 ssh $SSH_OPTS "$HOST" /bin/sh <<'EOF'
 chmod 0755 \
     /usr/local/bin/cliproxyapi \
     /usr/local/bin/cliproxyapi-plus \
+    /usr/local/bin/cliproxy-rs \
     /usr/local/etc/rc.d/cliproxyapi \
     /usr/local/etc/rc.syshook.d/start/90-cliproxyapi \
     /usr/local/opnsense/scripts/OPNsense/CliProxyApi/*

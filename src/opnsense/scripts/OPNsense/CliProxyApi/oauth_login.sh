@@ -23,10 +23,22 @@ case "$PROVIDER" in
     kimi) FLAG="--kimi-login" ;;
     kimi-ai) FLAG="--kimi-ai-login" ;;
     xai) FLAG="--xai-login" ;;
-    copilot) FLAG="--copilot-login" ;;
     devin) FLAG="--devin-login" ;;
     meta) FLAG="--meta-login" ;;
-    google-ultra) FLAG="--google-ultra-login" ;;
+    copilot)
+        if [ "$cliproxyapi_variant" = "rs" ]; then
+            echo "ERROR: provider '$PROVIDER' is not supported by the cliproxy-rs variant."
+            exit 2
+        fi
+        FLAG="--copilot-login"
+        ;;
+    google-ultra)
+        if [ "$cliproxyapi_variant" = "rs" ]; then
+            echo "ERROR: provider '$PROVIDER' is not supported by the cliproxy-rs variant."
+            exit 2
+        fi
+        FLAG="--google-ultra-login"
+        ;;
     *)
         if [ "$cliproxyapi_variant" != "plus" ]; then
             echo "ERROR: provider '$PROVIDER' requires the CLIProxyAPIPlus variant."

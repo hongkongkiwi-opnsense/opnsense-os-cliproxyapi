@@ -19,14 +19,24 @@ class IndexController extends BaseIndexController
         $this->renderSection('overview');
     }
 
+    public function providersAction()
+    {
+        $this->renderSection('providers');
+    }
+
+    public function authAction()
+    {
+        $this->renderSection('auth');
+    }
+
     public function keysAction()
     {
         $this->renderSection('keys');
     }
 
-    public function providersAction()
+    public function advancedAction()
     {
-        $this->renderSection('providers');
+        $this->renderSection('advanced');
     }
 
     public function settingsAction()

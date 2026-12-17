@@ -1,6 +1,7 @@
-OPNsense plugin that runs CLIProxyAPI (router-for-me) or CLIProxyAPIPlus
-(kaitranntt fork) as a managed AI API gateway on the firewall. Ships both
-FreeBSD amd64 binaries, generates the v8 config.yaml from the GUI, manages
-client API keys and OAuth auth files, exposes OAuth login helpers, and runs the
-service under configd/rc.d with syslog integration for OpenAI, Gemini, Claude,
-Codex, Grok, Kimi, Meta and other CLI-backed providers.
+OPNsense plugin that runs CLIProxyAPI (router-for-me), CLIProxyAPIPlus
+(kaitranntt fork) or cliproxy-rs (vayungodara Rust rewrite) as a managed AI API
+gateway on the firewall. Ships all three FreeBSD amd64 binaries, generates the
+v8 config.yaml from the GUI, exposes the v8 Management API console (providers,
+credentials/OAuth with manual callback, API keys, config YAML/path console,
+plugins, logs/usage, model aliases), verifies per-variant capabilities, and
+runs the service under configd/rc.d with syslog integration.

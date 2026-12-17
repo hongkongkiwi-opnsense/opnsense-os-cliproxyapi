@@ -2,10 +2,12 @@
     <Services>
         <CliProxyApi VisibleName="CLIProxyAPI" cssClass="fa fa-plug fa-fw" Order="95">
             <CliProxyApiOverview VisibleName="Overview" url="/ui/cliproxyapi/index" Order="10"/>
-            <CliProxyApiKeys VisibleName="API Keys" url="/ui/cliproxyapi/index/keys" Order="20"/>
-            <CliProxyApiProviders VisibleName="Providers &amp; Auth" url="/ui/cliproxyapi/index/providers" Order="30"/>
-            <CliProxyApiSettings VisibleName="Settings" url="/ui/cliproxyapi/index/settings" Order="40"/>
-            <CliProxyApiDiagnostics VisibleName="Diagnostics &amp; Logs" url="/ui/cliproxyapi/index/diagnostics" Order="50"/>
+            <CliProxyApiProviders VisibleName="Providers" url="/ui/cliproxyapi/index/providers" Order="20"/>
+            <CliProxyApiAuth VisibleName="OAuth &amp; Credentials" url="/ui/cliproxyapi/index/auth" Order="30"/>
+            <CliProxyApiKeys VisibleName="API Keys" url="/ui/cliproxyapi/index/keys" Order="40"/>
+            <CliProxyApiAdvanced VisibleName="Advanced Config" url="/ui/cliproxyapi/index/advanced" Order="50"/>
+            <CliProxyApiSettings VisibleName="Settings" url="/ui/cliproxyapi/index/settings" Order="60"/>
+            <CliProxyApiDiagnostics VisibleName="Diagnostics &amp; Logs" url="/ui/cliproxyapi/index/diagnostics" Order="70"/>
         </CliProxyApi>
     </Services>
 </menu>

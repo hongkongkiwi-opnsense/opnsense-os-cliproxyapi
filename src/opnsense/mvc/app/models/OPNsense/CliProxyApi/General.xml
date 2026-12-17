@@ -13,6 +13,7 @@
             <OptionValues>
                 <main>CLIProxyAPI (router-for-me)</main>
                 <plus>CLIProxyAPIPlus (kaitranntt fork)</plus>
+                <rs>cliproxy-rs (vayungodara Rust rewrite)</rs>
             </OptionValues>
         </variant>
         <config_mode type="OptionField">
@@ -145,6 +146,7 @@
                 <round-robin>Round Robin</round-robin>
                 <weighted-round-robin>Weighted Round Robin</weighted-round-robin>
                 <fill-first>Fill First</fill-first>
+                <soonest-reset>Soonest Reset (cliproxy-rs only)</soonest-reset>
             </OptionValues>
         </routing_strategy>
         <routing_session_affinity type="BooleanField">

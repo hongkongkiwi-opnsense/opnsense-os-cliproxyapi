@@ -27,7 +27,7 @@ rm -rf /usr/local/opnsense/mvc/app/controllers/OPNsense/CliProxyApi
 rm -rf /usr/local/opnsense/mvc/app/views/OPNsense/CliProxyApi
 rm -rf /usr/local/opnsense/mvc/app/library/OPNsense/CliProxyApi
 rm -rf /usr/local/opnsense/scripts/OPNsense/CliProxyApi
-rm -f /usr/local/bin/cliproxyapi /usr/local/bin/cliproxyapi-plus
+rm -f /usr/local/bin/cliproxyapi /usr/local/bin/cliproxyapi-plus /usr/local/bin/cliproxy-rs
 rm -rf /usr/local/share/cliproxyapi /usr/local/share/examples/cliproxyapi /usr/local/share/doc/cliproxyapi
 
 if [ "$PURGE" -eq 1 ]; then

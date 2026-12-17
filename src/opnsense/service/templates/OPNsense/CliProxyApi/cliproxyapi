@@ -12,6 +12,9 @@ cliproxyapi_enable="NO"
 {% if variant == 'plus' %}
 cliproxyapi_variant="plus"
 cliproxyapi_binary="/usr/local/bin/cliproxyapi-plus"
+{% elif variant == 'rs' %}
+cliproxyapi_variant="rs"
+cliproxyapi_binary="/usr/local/bin/cliproxy-rs"
 {% else %}
 cliproxyapi_variant="main"
 cliproxyapi_binary="/usr/local/bin/cliproxyapi"
