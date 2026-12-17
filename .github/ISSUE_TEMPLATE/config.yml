@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.
+  - name: Contributing Guide
+    url: https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi/blob/main/CONTRIBUTING.md
+    about: Dev setup, tests, FreeBSD package builds, and PR checklist.
+  - name: Configuration Guide
+    url: https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi/blob/main/docs/CONFIGURATION.md
+    about: GUI field mapping, Extra YAML and Custom config examples.

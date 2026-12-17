@@ -1,0 +1,27 @@
+<model>
+    <mount>//OPNsense/CliProxyApi/keys</mount>
+    <description>CLIProxyAPI Client Access API Keys</description>
+    <version>1.0.0</version>
+    <items>
+        <keys type="ArrayField">
+            <key type="ArrayField">
+                <enabled type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </enabled>
+                <description type="TextField">
+                    <Default></Default>
+                    <Required>N</Required>
+                    <AllowNewlines>N</AllowNewlines>
+                </description>
+                <key type="TextField">
+                    <Default></Default>
+                    <Required>Y</Required>
+                    <AllowNewlines>N</AllowNewlines>
+                    <Mask>/^[^\r\n]{1,512}$/</Mask>
+                    <ValidationMessage>API key must be 1-512 single-line characters.</ValidationMessage>
+                </key>
+            </key>
+        </keys>
+    </items>
+</model>

@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report a bug, regression, or unexpected behavior in os-cliproxyapi.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please redact any real API keys, management secrets, OAuth tokens, or personal IPs before submitting.
+  - type: input
+    id: opnsense-version
+    attributes:
+      label: OPNsense / FreeBSD Version
+      placeholder: "e.g., OPNsense 25.1 / FreeBSD 14.4 amd64"
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin / Upstream Version
+      placeholder: "e.g., os-cliproxyapi v1.0.0, variant main/plus, bundled versions"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component
+      options:
+        - OPNsense Admin UI / MVC
+        - Service lifecycle (rc.d / configd / templates)
+        - Config generation (managed / extra YAML / custom)
+        - Client API keys / endpoint auth
+        - OAuth login helper / auth files
+        - Upstream provider routing
+        - Dashboard widget
+        - Packaging / fetch-binaries / build-pkg
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Go to Services → CLIProxyAPI → ...
+        2. Enable ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / configctl output (redacted)
+      render: text

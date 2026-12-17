@@ -1,0 +1,26 @@
+{% if OPNsense is defined and OPNsense.CliProxyApi is defined and OPNsense.CliProxyApi.general is defined %}
+{% set g = OPNsense.CliProxyApi.general %}
+{% else %}
+{% set g = {} %}
+{% endif %}
+{% if (g.get('enabled', '0') or '0') == '1' %}
+cliproxyapi_enable="YES"
+{% else %}
+cliproxyapi_enable="NO"
+{% endif %}
+{% set variant = (g.get('variant', 'main') or 'main')|trim %}
+{% if variant == 'plus' %}
+cliproxyapi_variant="plus"
+cliproxyapi_binary="/usr/local/bin/cliproxyapi-plus"
+{% else %}
+cliproxyapi_variant="main"
+cliproxyapi_binary="/usr/local/bin/cliproxyapi"
+{% endif %}
+{% set mode = (g.get('config_mode', 'managed') or 'managed')|trim %}
+{% set custom_path = (g.get('custom_config_path', '/usr/local/etc/cliproxyapi/config.custom.yaml') or '/usr/local/etc/cliproxyapi/config.custom.yaml')|trim %}
+{% if mode == 'custom' and custom_path != '' %}
+cliproxyapi_config={{ custom_path|tojson }}
+{% else %}
+cliproxyapi_config="/usr/local/etc/cliproxyapi/config.yaml"
+{% endif %}
+cliproxyapi_auth_dir={{ ((g.get('oauth_auth_dir', '/var/db/cliproxyapi/auths') or '/var/db/cliproxyapi/auths')|trim)|tojson }}

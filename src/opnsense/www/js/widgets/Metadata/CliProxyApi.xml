@@ -1,0 +1,21 @@
+<metadata>
+    <cliproxyapi>
+        <filename>CliProxyApi.js</filename>
+        <link>/ui/cliproxyapi/index</link>
+        <endpoints>
+            <endpoint>/api/cliproxyapi/service/stats</endpoint>
+        </endpoints>
+        <translations>
+            <title>CLIProxyAPI</title>
+            <status>Status</status>
+            <variant>Variant</variant>
+            <endpoint>Endpoint</endpoint>
+            <keys>Client Keys</keys>
+            <authfiles>Auth Files</authfiles>
+            <running>Running</running>
+            <stopped>Stopped</stopped>
+            <disabled>Disabled</disabled>
+            <unavailable>Unavailable</unavailable>
+        </translations>
+    </cliproxyapi>
+</metadata>

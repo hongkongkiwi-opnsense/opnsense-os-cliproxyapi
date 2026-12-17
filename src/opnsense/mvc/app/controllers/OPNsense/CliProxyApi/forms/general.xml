@@ -1,0 +1,300 @@
+<form>
+    <field>
+        <id>general.enabled</id>
+        <label>Enable CLIProxyAPI</label>
+        <type>checkbox</type>
+        <help>Enable the gateway service, config templates and boot hook.</help>
+    </field>
+    <field>
+        <id>general.variant</id>
+        <label>Variant</label>
+        <type>dropdown</type>
+        <help>CLIProxyAPI is router-for-me/CLIProxyAPI. CLIProxyAPIPlus is the kaitranntt fork with extra providers and OAuth flows (Qoder, Cursor, Kiro, GitLab, etc.). Both FreeBSD binaries are shipped and selected at service start.</help>
+    </field>
+    <field>
+        <id>general.config_mode</id>
+        <label>Config Mode</label>
+        <type>dropdown</type>
+        <help>Managed generates config.yaml from this page (plus Extra YAML). Custom uses custom_config_path verbatim so you can maintain a full standalone config.</help>
+    </field>
+    <field>
+        <id>general.custom_config_path</id>
+        <label>Custom Config Path</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>Used only in Custom mode. Default /usr/local/etc/cliproxyapi/config.custom.yaml</help>
+    </field>
+    <field>
+        <id>general.bind_host</id>
+        <label>Bind Host</label>
+        <type>text</type>
+        <help>Interface/IP to bind. Default 127.0.0.1 (firewall only). Use 0.0.0.0 or a LAN firewall IP to serve LAN clients, then allow the port in Firewall → Rules.</help>
+    </field>
+    <field>
+        <id>general.port</id>
+        <label>Listen Port</label>
+        <type>text</type>
+        <help>Default 8317 (upstream default).</help>
+    </field>
+    <field>
+        <id>general.server_id</id>
+        <label>Server ID (optional)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>Deployment UUID. Leave empty to let CLIProxyAPI generate one on startup.</help>
+    </field>
+    <field>
+        <id>general.max_request_body_bytes</id>
+        <label>Max Request Body Bytes</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>0 disables the body size limit (upstream default).</help>
+    </field>
+    <field>
+        <id>general.response_compression_enabled</id>
+        <label>Response Compression</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.response_compression_min_bytes</id>
+        <label>Compression Minimum Bytes</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.shutdown_timeout</id>
+        <label>Graceful Shutdown Timeout (s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>0 keeps upstream default: close immediately on SIGTERM.</help>
+    </field>
+    <field>
+        <id>general.tls_enable</id>
+        <label>Enable TLS (HTTPS)</label>
+        <type>checkbox</type>
+        <help>Serve HTTPS using the certificate and key paths below.</help>
+    </field>
+    <field>
+        <id>general.tls_cert</id>
+        <label>TLS Certificate Path</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.tls_key</id>
+        <label>TLS Key Path</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.commercial_mode</id>
+        <label>Commercial Mode</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+        <help>Disables high-overhead request logging and HTTP middleware to reduce memory under concurrency.</help>
+    </field>
+    <field>
+        <id>general.github_token</id>
+        <label>GitHub Token (optional)</label>
+        <type>password</type>
+        <advanced>true</advanced>
+        <help>Used by CLIProxyAPI for GitHub release/asset downloads (e.g. management panel).</help>
+    </field>
+    <field>
+        <id>general.trusted_proxies</id>
+        <label>Trusted Proxies (CSV)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>IPs/CIDRs allowed to supply forwarded client IP headers, comma separated. Empty = trust none.</help>
+    </field>
+    <field>
+        <id>general.management_allow_remote</id>
+        <label>Management API: Allow Remote</label>
+        <type>checkbox</type>
+        <help>When off, only localhost may access management endpoints (a secret key is still required).</help>
+    </field>
+    <field>
+        <id>general.management_secret_key</id>
+        <label>Management Secret Key</label>
+        <type>password</type>
+        <help>Required for /v8/management and /v0/management. Leave empty to disable the Management API entirely.</help>
+    </field>
+    <field>
+        <id>general.management_disable_control_panel</id>
+        <label>Disable Management Control Panel</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.management_disable_auto_update_panel</id>
+        <label>Disable Auto-Update Panel</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.oauth_auth_dir</id>
+        <label>OAuth Auth Directory</label>
+        <type>text</type>
+        <help>Where OAuth credential JSON files are stored. Default /var/db/cliproxyapi/auths (mode 0700).</help>
+    </field>
+    <field>
+        <id>general.oauth_auth_auto_refresh_workers</id>
+        <label>Auth Auto-Refresh Workers</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.requests_proxy_url</id>
+        <label>Upstream Proxy URL</label>
+        <type>text</type>
+        <help>Optional global proxy for upstream calls, e.g. socks5://user:pass@host:1080/</help>
+    </field>
+    <field>
+        <id>general.requests_tls_handshake_timeout_seconds</id>
+        <label>TLS Handshake Timeout (s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.requests_passthrough_headers</id>
+        <label>Passthrough Upstream Response Headers</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.requests_nonstream_keepalive_interval</id>
+        <label>Non-Stream Keepalive Interval (s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_strategy</id>
+        <label>Routing Strategy</label>
+        <type>dropdown</type>
+      </field>
+    <field>
+        <id>general.routing_session_affinity</id>
+        <label>Session Affinity</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_session_affinity_ttl</id>
+        <label>Session Affinity TTL</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>Go duration string, e.g. 1h</help>
+    </field>
+    <field>
+        <id>general.routing_force_model_prefix</id>
+        <label>Force Model Prefix</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_retry_request_retry</id>
+        <label>Request Retry Rounds</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_retry_max_retry_credentials</id>
+        <label>Max Retry Credentials</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>0 tries all available credentials per round.</help>
+    </field>
+    <field>
+        <id>general.routing_retry_max_retry_interval</id>
+        <label>Max Retry Interval (s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_cooldown_disable_cooling</id>
+        <label>Disable Credential Cooldown</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_cooldown_save_cooldown_status</id>
+        <label>Persist Cooldown Status</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.routing_cooldown_transient_error_cooldown_seconds</id>
+        <label>Transient Error Cooldown (s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+      </field>
+    <field>
+        <id>general.routing_cooldown_status_code</id>
+        <label>All-Cooling Status Code</label>
+        <type>text</type>
+        <advanced>true</advanced>
+        <help>0 keeps 429. Values 400-599 are honored (e.g. 529).</help>
+    </field>
+    <field>
+        <id>general.logs_debug</id>
+        <label>Debug Logging</label>
+        <type>checkbox</type>
+      </field>
+    <field>
+        <id>general.logs_logging_to_file</id>
+        <label>Log to Rotating Files</label>
+        <type>checkbox</type>
+        <help>Writes log files under the service working directory (/var/db/cliproxyapi/logs). Otherwise output is captured by syslog.</help>
+    </field>
+    <field>
+        <id>general.logs_logs_max_total_size_mb</id>
+        <label>Max Total Log Size (MB)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.logs_error_logs_max_files</id>
+        <label>Max Error Log Files</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.logs_request_log</id>
+        <label>Request Logging</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.usage_statistics_enabled</id>
+        <label>Usage Statistics</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.usage_redis_usage_queue_retention_seconds</id>
+        <label>Usage Queue Retention (s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+      </field>
+    <field>
+        <id>general.pprof_enable</id>
+        <label>Enable pprof Debug Server</label>
+        <type>checkbox</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.pprof_addr</id>
+        <label>pprof Address</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>general.extra_yaml</id>
+        <label>Extra YAML</label>
+        <type>textbox</type>
+        <height>12</height>
+        <advanced>true</advanced>
+        <help>Appended verbatim to the generated config.yaml. Use it for top-level roots not emitted above: api-keys (upstream provider groups), multimedia, plugins, client, upstream, models. Sections emitted by this form (server, management, access, routing, requests, oauth, observability) cannot be repeated here; use Custom config mode for nested overrides such as oauth.providers.</help>
+    </field>
+</form>

@@ -1,0 +1,20 @@
+<form>
+    <field>
+        <id>key.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+        <help>Disabled keys are omitted from access.api-keys when config.yaml is rendered.</help>
+    </field>
+    <field>
+        <id>key.description</id>
+        <label>Description</label>
+        <type>text</type>
+        <help>Label for this client key (e.g. "Claude Code laptop").</help>
+    </field>
+    <field>
+        <id>key.key</id>
+        <label>Client API Key</label>
+        <type>text</type>
+        <help>Secret used by clients to authenticate to the proxy (Authorization: Bearer ... or x-api-key). A random cpa_ key is pre-filled when adding.</help>
+    </field>
+</form>

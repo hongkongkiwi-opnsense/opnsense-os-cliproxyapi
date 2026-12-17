@@ -1,0 +1,69 @@
+#!/bin/sh
+# PROVIDE: cliproxyapi
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="cliproxyapi"
+rcvar="cliproxyapi_enable"
+load_rc_config "$name"
+
+: "${cliproxyapi_enable:="NO"}"
+: "${cliproxyapi_binary:="/usr/local/bin/cliproxyapi"}"
+: "${cliproxyapi_config:="/usr/local/etc/cliproxyapi/config.yaml"}"
+: "${cliproxyapi_auth_dir:="/var/db/cliproxyapi/auths"}"
+
+pidfile="/var/run/cliproxyapi.pid"
+command="/usr/sbin/daemon"
+procname="${cliproxyapi_binary}"
+command_args="-f -S -T cliproxyapi -p ${pidfile} /usr/local/opnsense/scripts/OPNsense/CliProxyApi/run_service.sh"
+start_precmd="cliproxyapi_prestart"
+stop_cmd="cliproxyapi_stop"
+status_cmd="cliproxyapi_status"
+
+cliproxyapi_prestart() {
+    if [ ! -x "${cliproxyapi_binary}" ]; then
+        warn "CLIProxyAPI binary not found or not executable: ${cliproxyapi_binary}"
+        return 1
+    fi
+    if [ ! -f "${cliproxyapi_config}" ]; then
+        warn "CLIProxyAPI config not found: ${cliproxyapi_config}"
+        return 1
+    fi
+    mkdir -p /var/db/cliproxyapi "${cliproxyapi_auth_dir}" /var/log/cliproxyapi
+    chmod 0700 /var/db/cliproxyapi "${cliproxyapi_auth_dir}" /var/log/cliproxyapi 2>/dev/null || true
+    chmod 0600 "${cliproxyapi_config}" 2>/dev/null || true
+}
+
+cliproxyapi_stop() {
+    if [ -f "${pidfile}" ]; then
+        PID=$(cat "${pidfile}" 2>/dev/null || true)
+        if [ -n "${PID}" ] && kill -0 "${PID}" 2>/dev/null; then
+            kill -TERM "${PID}" 2>/dev/null || true
+            wait_for_pids "${PID}" 2>/dev/null || true
+        fi
+        rm -f "${pidfile}"
+    fi
+    if [ -f /var/run/cliproxyapi-oauth.pid ]; then
+        OPID=$(cat /var/run/cliproxyapi-oauth.pid 2>/dev/null || true)
+        if [ -n "${OPID}" ] && kill -0 "${OPID}" 2>/dev/null; then
+            kill -TERM "${OPID}" 2>/dev/null || true
+        fi
+        rm -f /var/run/cliproxyapi-oauth.pid
+    fi
+}
+
+cliproxyapi_status() {
+    if [ -f "${pidfile}" ]; then
+        PID=$(cat "${pidfile}" 2>/dev/null || true)
+        if [ -n "${PID}" ] && kill -0 "${PID}" 2>/dev/null; then
+            echo "${name} is running as pid ${PID}."
+            return 0
+        fi
+    fi
+    echo "${name} is not running."
+    return 1
+}
+
+run_rc_command "$1"

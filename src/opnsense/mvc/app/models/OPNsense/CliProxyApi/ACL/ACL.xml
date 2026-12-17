@@ -1,0 +1,10 @@
+<acl>
+    <page-services-cliproxyapi>
+        <name>Services: CLIProxyAPI</name>
+        <description>AI API gateway (CLIProxyAPI and CLIProxyAPIPlus)</description>
+        <patterns>
+            <pattern>ui/cliproxyapi/*</pattern>
+            <pattern>api/cliproxyapi/*</pattern>
+        </patterns>
+    </page-services-cliproxyapi>
+</acl>

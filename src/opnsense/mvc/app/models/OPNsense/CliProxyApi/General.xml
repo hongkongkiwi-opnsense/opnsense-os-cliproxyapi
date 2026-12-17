@@ -1,0 +1,249 @@
+<model>
+    <mount>//OPNsense/CliProxyApi/general</mount>
+    <description>CLIProxyAPI AI Gateway Settings</description>
+    <version>1.0.0</version>
+    <items>
+        <enabled type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </enabled>
+        <variant type="OptionField">
+            <Default>main</Default>
+            <Required>Y</Required>
+            <OptionValues>
+                <main>CLIProxyAPI (router-for-me)</main>
+                <plus>CLIProxyAPIPlus (kaitranntt fork)</plus>
+            </OptionValues>
+        </variant>
+        <config_mode type="OptionField">
+            <Default>managed</Default>
+            <Required>Y</Required>
+            <OptionValues>
+                <managed>Managed (generated from this page)</managed>
+                <custom>Custom (use custom_config_path verbatim)</custom>
+            </OptionValues>
+        </config_mode>
+        <custom_config_path type="TextField">
+            <Default>/usr/local/etc/cliproxyapi/config.custom.yaml</Default>
+            <Required>N</Required>
+            <Mask>/^[A-Za-z0-9._\/-]*$/</Mask>
+        </custom_config_path>
+        <bind_host type="TextField">
+            <Default>127.0.0.1</Default>
+            <Required>Y</Required>
+        </bind_host>
+        <port type="PortField">
+            <Default>8317</Default>
+            <Required>Y</Required>
+        </port>
+        <server_id type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+        </server_id>
+        <max_request_body_bytes type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>1073741824</MaximumValue>
+            <Required>Y</Required>
+        </max_request_body_bytes>
+        <response_compression_enabled type="BooleanField">
+            <Default>1</Default>
+            <Required>Y</Required>
+        </response_compression_enabled>
+        <response_compression_min_bytes type="IntegerField">
+            <Default>1024</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>10485760</MaximumValue>
+            <Required>Y</Required>
+        </response_compression_min_bytes>
+        <github_token type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </github_token>
+        <trusted_proxies type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+        </trusted_proxies>
+        <shutdown_timeout type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>3600</MaximumValue>
+            <Required>Y</Required>
+        </shutdown_timeout>
+        <tls_enable type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </tls_enable>
+        <tls_cert type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </tls_cert>
+        <tls_key type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </tls_key>
+        <commercial_mode type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </commercial_mode>
+        <management_allow_remote type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </management_allow_remote>
+        <management_secret_key type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </management_secret_key>
+        <management_disable_control_panel type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </management_disable_control_panel>
+        <management_disable_auto_update_panel type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </management_disable_auto_update_panel>
+        <oauth_auth_dir type="TextField">
+            <Default>/var/db/cliproxyapi/auths</Default>
+            <Required>Y</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </oauth_auth_dir>
+        <oauth_auth_auto_refresh_workers type="IntegerField">
+            <Default>16</Default>
+            <MinimumValue>1</MinimumValue>
+            <MaximumValue>512</MaximumValue>
+            <Required>Y</Required>
+        </oauth_auth_auto_refresh_workers>
+        <requests_proxy_url type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </requests_proxy_url>
+        <requests_tls_handshake_timeout_seconds type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>3600</MaximumValue>
+            <Required>Y</Required>
+        </requests_tls_handshake_timeout_seconds>
+        <requests_passthrough_headers type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </requests_passthrough_headers>
+        <requests_nonstream_keepalive_interval type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>3600</MaximumValue>
+            <Required>Y</Required>
+        </requests_nonstream_keepalive_interval>
+        <routing_strategy type="OptionField">
+            <Default>round-robin</Default>
+            <Required>Y</Required>
+            <OptionValues>
+                <round-robin>Round Robin</round-robin>
+                <weighted-round-robin>Weighted Round Robin</weighted-round-robin>
+                <fill-first>Fill First</fill-first>
+            </OptionValues>
+        </routing_strategy>
+        <routing_session_affinity type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </routing_session_affinity>
+        <routing_session_affinity_ttl type="TextField">
+            <Default>1h</Default>
+            <Required>Y</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </routing_session_affinity_ttl>
+        <routing_force_model_prefix type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </routing_force_model_prefix>
+        <routing_retry_request_retry type="IntegerField">
+            <Default>3</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>100</MaximumValue>
+            <Required>Y</Required>
+        </routing_retry_request_retry>
+        <routing_retry_max_retry_credentials type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>1000</MaximumValue>
+            <Required>Y</Required>
+        </routing_retry_max_retry_credentials>
+        <routing_retry_max_retry_interval type="IntegerField">
+            <Default>30</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>3600</MaximumValue>
+            <Required>Y</Required>
+        </routing_retry_max_retry_interval>
+        <routing_cooldown_disable_cooling type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </routing_cooldown_disable_cooling>
+        <routing_cooldown_save_cooldown_status type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </routing_cooldown_save_cooldown_status>
+        <routing_cooldown_transient_error_cooldown_seconds type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>-1</MinimumValue>
+            <MaximumValue>86400</MaximumValue>
+            <Required>Y</Required>
+        </routing_cooldown_transient_error_cooldown_seconds>
+        <routing_cooldown_status_code type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>599</MaximumValue>
+            <Required>Y</Required>
+        </routing_cooldown_status_code>
+        <logs_debug type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </logs_debug>
+        <logs_logging_to_file type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </logs_logging_to_file>
+        <logs_logs_max_total_size_mb type="IntegerField">
+            <Default>0</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>1048576</MaximumValue>
+            <Required>Y</Required>
+        </logs_logs_max_total_size_mb>
+        <logs_error_logs_max_files type="IntegerField">
+            <Default>10</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>1000</MaximumValue>
+            <Required>Y</Required>
+        </logs_error_logs_max_files>
+        <logs_request_log type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </logs_request_log>
+        <usage_statistics_enabled type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </usage_statistics_enabled>
+        <usage_redis_usage_queue_retention_seconds type="IntegerField">
+            <Default>60</Default>
+            <MinimumValue>0</MinimumValue>
+            <MaximumValue>3600</MaximumValue>
+            <Required>Y</Required>
+        </usage_redis_usage_queue_retention_seconds>
+        <pprof_enable type="BooleanField">
+            <Default>0</Default>
+            <Required>Y</Required>
+        </pprof_enable>
+        <pprof_addr type="TextField">
+            <Default>127.0.0.1:8316</Default>
+            <Required>N</Required>
+            <AllowNewlines>N</AllowNewlines>
+        </pprof_addr>
+        <extra_yaml type="TextField">
+            <Default></Default>
+            <Required>N</Required>
+        </extra_yaml>
+    </items>
+</model>

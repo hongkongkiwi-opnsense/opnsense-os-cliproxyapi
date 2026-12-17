@@ -1,0 +1,17 @@
+OPNsense CLIProxyAPI (`os-cliproxyapi`)
+======================================
+
+Native OPNsense plugin for running CLIProxyAPI (router-for-me) or CLIProxyAPIPlus
+(kaitranntt fork) as an AI API gateway on the firewall.
+
+- Package: os-cliproxyapi (FreeBSD:14:amd64, OPNsense 25.1+)
+- Menu: Services -> CLIProxyAPI (Overview, API Keys, Providers & Auth, Settings,
+  Diagnostics & Logs)
+- Binaries: /usr/local/bin/cliproxyapi and /usr/local/bin/cliproxyapi-plus
+- Config: /usr/local/etc/cliproxyapi/config.yaml (config-version: 8) or custom path
+- Auth dir: /var/db/cliproxyapi/auths
+- Service: rc.d cliproxyapi via configd; syslog tag cliproxyapi
+- Install: bootstrap opnsense-packages and `pkg install os-cliproxyapi`
+- Docs: README.md, docs/CONFIGURATION.md
+- Upstreams: https://github.com/router-for-me/CLIProxyAPI
+  https://github.com/kaitranntt/CLIProxyAPIPlus
