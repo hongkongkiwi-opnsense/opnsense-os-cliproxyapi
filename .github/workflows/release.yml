@@ -30,6 +30,7 @@ jobs:
           find src tests -name "*.php" -print0 | xargs -0 -n1 php -l
           php tests/php_unit_test.php
           php tests/management_client_test.php
+          php tests/management_controller_test.php
       - name: Template rendering validation
         run: |
           python3 -m pip install --quiet --break-system-packages jinja2 pyyaml

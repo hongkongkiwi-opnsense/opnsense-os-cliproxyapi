@@ -1,5 +1,5 @@
 PLUGIN_NAME=		cliproxyapi
-PLUGIN_VERSION=		1.1.0
+PLUGIN_VERSION=		1.1.1
 PLUGIN_COMMENT=		AI API gateway for OPNsense (CLIProxyAPI, CLIProxyAPIPlus, cliproxy-rs)
 PLUGIN_MAINTAINER=	andy@starship.nexus
 PLUGIN_TIER=		3

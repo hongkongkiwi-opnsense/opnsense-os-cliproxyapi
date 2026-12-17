@@ -4,6 +4,22 @@ All notable changes to `os-cliproxyapi` are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-17
+
+### Fixed
+- Reject `.` and `..` segments (and overlong paths) in the v8 config console path
+  validator (`ManagementController::validConfigPath`). Caught by the new controller
+  integration harness.
+
+### Added
+- `tests/management_controller_test.php`: integration harness against a mock v8 Management
+  API covering status/summary/latest-version, provider groups + model aliases (including
+  empty-object preservation and JSON-array validation), raw config YAML and path console
+  (GET/PUT/PATCH/DELETE + JSON body validation), credential status/refresh/delete/upload/
+  download/fields/models/verify, OAuth start/status/cancel/callback/SIWC/Vertex multipart,
+  app logs/errors/request logs, usage, model definitions and plugin store/list/install/delete,
+  plus POST-requirement enforcement. Wired into CI.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

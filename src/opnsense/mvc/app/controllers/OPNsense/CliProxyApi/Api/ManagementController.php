@@ -117,7 +117,16 @@ class ManagementController extends ApiControllerBase
 
     private function validConfigPath(string $path): bool
     {
-        return $path !== '' && preg_match('/^[A-Za-z0-9._@-]+(\/[A-Za-z0-9._@-]+)*$/', $path) === 1;
+        if ($path === '' || strlen($path) > 1024
+            || preg_match('/^[A-Za-z0-9._@-]+(\/[A-Za-z0-9._@-]+)*$/', $path) !== 1) {
+            return false;
+        }
+        foreach (explode('/', $path) as $segment) {
+            if ($segment === '.' || $segment === '..') {
+                return false;
+            }
+        }
+        return true;
     }
 
     private function encodePath(string $path): string

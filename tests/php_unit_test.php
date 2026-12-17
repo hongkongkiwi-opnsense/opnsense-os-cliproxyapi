@@ -87,10 +87,10 @@ assertTrue(in_array('api/cliproxyapi/*', $patterns, true), 'ACL api pattern');
 $version = json_decode((string)file_get_contents($root . '/src/opnsense/version/cliproxyapi'), true);
 assertTrue(is_array($version), 'valid version JSON');
 assertTrue($version['product_id'] === 'os-cliproxyapi', 'product_id');
-assertTrue($version['product_version'] === '1.1.0', 'product_version');
+assertTrue($version['product_version'] === '1.1.1', 'product_version');
 $makefile = (string)file_get_contents($root . '/Makefile');
 assertTrue(str_contains($makefile, 'PLUGIN_NAME='), 'Makefile declares PLUGIN_NAME');
-assertTrue(preg_match('/PLUGIN_VERSION=\s*1\.1\.0/', $makefile) === 1, 'Makefile version matches version JSON');
+assertTrue(preg_match('/PLUGIN_VERSION=\s*1\.1\.1/', $makefile) === 1, 'Makefile version matches version JSON');
 
 // 6. Templates + targets cover all three variants.
 $targets = (string)file_get_contents($root . '/src/opnsense/service/templates/OPNsense/CliProxyApi/+TARGETS');
