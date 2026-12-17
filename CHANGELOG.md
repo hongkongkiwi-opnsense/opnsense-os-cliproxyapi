@@ -4,7 +4,7 @@ All notable changes to `os-cliproxyapi` are documented in this file.
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-18
+## [1.1.0] - 2026-12-17
 
 ### Added
 - **Third variant `rs` (`vayungodara/cliproxy-rs`)**: FreeBSD amd64 Rust binary compiled from
