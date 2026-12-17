@@ -617,9 +617,22 @@ $(document).ready(function () {
       $('#cp-panel-row').show();
       $('#cp-panel-link').attr('href', base + (stats.panel_path || '/management.html')).text(base + (stats.panel_path || '/management.html'));
       const isRs = stats.variant === 'rs';
-      $('#cp-panel-badge').text(isRs ? 'Embedded in cliproxy-rs' : 'CLIProxyAPI control panel');
+      let panelBadge = isRs ? 'Embedded in cliproxy-rs' : 'CLIProxyAPI control panel';
+      const rawBind = (stats.bind_host || '').trim();
+      if (!rawBind || rawBind === '127.0.0.1' || rawBind === 'localhost' || rawBind === '::1' || rawBind === '[::1]') {
+        panelBadge += ' · loopback bind: use SSH tunnel or change Bind Host';
+      } else if (!stats.management_allow_remote) {
+        panelBadge += ' · set Management Allow Remote for non-local browsers';
+      }
+      $('#cp-panel-badge').text(panelBadge);
     } else {
       $('#cp-panel-row').hide();
+    }
+    const rawBindHint = (stats.bind_host || '').trim();
+    if (!rawBindHint || rawBindHint === '127.0.0.1' || rawBindHint === 'localhost' || rawBindHint === '::1' || rawBindHint === '[::1]') {
+      $('#cp-client-key-hint').text('Bound to loopback — set Bind Host to a LAN IP/0.0.0.0 for LAN clients');
+    } else {
+      $('#cp-client-key-hint').text('Use client key from API Keys page');
     }
     const snippets = {
       'claude-code': [
@@ -699,11 +712,6 @@ $(document).ready(function () {
     const allowedStrategies = caps.routing_strategies || ['round-robin', 'weighted-round-robin', 'fill-first'];
     const $sel = $('#general\\.routing_strategy');
     if ($sel.length) {
-      $sel.find('option').each(function () {
-        if ($(this).val() === 'soonest-reset' && allowedStrategies.indexOf('soonest-reset') < 0) {
-          $(this).remove();
-        }
-      });
       if (allowedStrategies.indexOf($sel.val()) < 0) {
         $sel.val('round-robin');
       }
@@ -1191,6 +1199,7 @@ $(document).ready(function () {
       if (!d) return;
       if (!d.configured) {
         updateMgmtBanner(false, false, d.error || '');
+        $('#cp-creds-tbody').html($('<tr></tr>').append($('<td colspan="7"></td>').text('Management API secret key is not configured. Set it in Settings to manage credentials.')));
         return;
       }
       if (!d.ok) {
@@ -1250,7 +1259,10 @@ $(document).ready(function () {
         }
         $wrap.append($('<button type="button" class="btn btn-xs btn-danger cp-cred-delete" title="Delete"><i class="fa fa-trash-o"></i></button>').attr('data-name', name));
       }
-      $wrap.append($('<button type="button" class="btn btn-xs btn-default cp-cred-verify" title="Verify inference"><i class="fa fa-check"></i></button>').attr('data-name', name));
+      const verifyEnabled = !state.caps || !state.caps.features || state.caps.features.credential_verify !== false;
+      if (verifyEnabled) {
+        $wrap.append($('<button type="button" class="btn btn-xs btn-default cp-cred-verify" title="Verify inference"><i class="fa fa-check"></i></button>').attr('data-name', name));
+      }
       $act.append($wrap);
       $tr.append($act);
       $tb.append($tr);

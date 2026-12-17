@@ -9,7 +9,7 @@
         <id>general.variant</id>
         <label>Variant</label>
         <type>dropdown</type>
-        <help>CLIProxyAPI is router-for-me/CLIProxyAPI. CLIProxyAPIPlus is the kaitranntt fork with extra providers and OAuth flows (Qoder, Cursor, Kiro, GitLab, etc.). Both FreeBSD binaries are shipped and selected at service start.</help>
+        <help>CLIProxyAPI is router-for-me/CLIProxyAPI. CLIProxyAPIPlus is the kaitranntt fork with extra providers and OAuth flows (Qoder, Cursor, Kiro, GitLab, etc.). cliproxy-rs is the vayungodara Rust rewrite targeting v8.0.35 (same config/credentials, lighter, partial parity). All three FreeBSD binaries are shipped and selected at service start; capability notes appear below when rs is selected.</help>
     </field>
     <field>
         <id>general.config_mode</id>
@@ -172,7 +172,8 @@
         <id>general.routing_strategy</id>
         <label>Routing Strategy</label>
         <type>dropdown</type>
-      </field>
+        <help>soonest-reset is supported by cliproxy-rs only; for main/plus it is coerced to round-robin by the template.</help>
+    </field>
     <field>
         <id>general.routing_session_affinity</id>
         <label>Session Affinity</label>

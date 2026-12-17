@@ -103,7 +103,6 @@ class ManagementClient
             if ($networkError) {
                 $raw = '';
             }
-            curl_close($ch);
         } else {
             $hdr = implode("\r\n", $headers);
             $http = ['method' => $method, 'header' => $hdr, 'timeout' => $timeout, 'ignore_errors' => true];

@@ -33,6 +33,16 @@ scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/cliproxy-rs-freebsd-amd64" "$HOS
 if [ -f "$REPO_ROOT/dist/cliproxyapi-config.example.yaml" ]; then
     scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/cliproxyapi-config.example.yaml" "$HOST:/usr/local/share/examples/cliproxyapi/config.example.yaml"
 fi
+if [ -f "$REPO_ROOT/dist/upstream-versions.env" ]; then
+    . "$REPO_ROOT/dist/upstream-versions.env"
+fi
+if [ -f "$REPO_ROOT/dist/cliproxy-rs-version.txt" ]; then
+    RS_TAG="$(tr -d ' \t\r\n' < "$REPO_ROOT/dist/cliproxy-rs-version.txt" 2>/dev/null || echo unknown)"
+    RS_VER="${RS_TAG#v}"
+    printf '{"main":"%s","plus":"%s","rs":"%s","main_tag":"%s","plus_tag":"%s","rs_tag":"%s"}\n' \
+        "${CLIPROXYAPI_VERSION:-unknown}" "${CLIPROXYAPIPLUS_VERSION:-unknown}" "$RS_VER" \
+        "${CLIPROXYAPI_TAG:-unknown}" "${CLIPROXYAPIPLUS_TAG:-unknown}" "$RS_TAG" > "$REPO_ROOT/dist/upstream-versions.json" 2>/dev/null || true
+fi
 if [ -f "$REPO_ROOT/dist/upstream-versions.json" ]; then
     scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/upstream-versions.json" "$HOST:/usr/local/share/cliproxyapi/upstream-versions.json"
 fi
@@ -47,13 +57,6 @@ if [ -f "$REPO_ROOT/dist/LICENSE-cliproxy-rs" ]; then
 fi
 if [ -f "$REPO_ROOT/dist/NOTICE-cliproxy-rs" ]; then
     scp -o ControlPath="$CTL_SOCK" "$REPO_ROOT/dist/NOTICE-cliproxy-rs" "$HOST:/usr/local/share/doc/cliproxyapi/NOTICE-cliproxy-rs"
-fi
-if [ -f "$REPO_ROOT/dist/cliproxy-rs-version.txt" ]; then
-    RS_TAG="$(tr -d ' \t\r\n' < "$REPO_ROOT/dist/cliproxy-rs-version.txt" 2>/dev/null || echo unknown)"
-    RS_VER="${RS_TAG#v}"
-    printf '{"main":"%s","plus":"%s","rs":"%s","main_tag":"v%s","plus_tag":"v%s","rs_tag":"%s"}\n' \
-        "${CLIPROXYAPI_VERSION:-unknown}" "${CLIPROXYAPIPLUS_VERSION:-unknown}" "$RS_VER" \
-        "${CLIPROXYAPI_VERSION:-unknown}" "${CLIPROXYAPIPLUS_VERSION:-unknown}" "$RS_TAG" > "$REPO_ROOT/dist/upstream-versions.json" 2>/dev/null || true
 fi
 
 echo "==> Setting permissions and registering plugin..."

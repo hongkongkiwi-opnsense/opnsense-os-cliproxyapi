@@ -29,6 +29,22 @@ jobs:
         run: |
           find src tests -name "*.php" -print0 | xargs -0 -n1 php -l
           php tests/php_unit_test.php
+          php tests/management_client_test.php
+      - name: Template rendering validation
+        run: |
+          python3 -m pip install --quiet --break-system-packages jinja2 pyyaml
+          python3 tests/render_templates_test.py
+      - name: Embedded JavaScript syntax check
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          v = pathlib.Path("src/opnsense/mvc/app/views/OPNsense/CliProxyApi/index.volt").read_text()
+          m = re.search(r"<script>(.*)</script>", v, re.S)
+          if not m:
+              raise SystemExit("missing script block")
+          pathlib.Path("/tmp/cp-view.js").write_text(m.group(1))
+          PY
+          node --check /tmp/cp-view.js
       - name: Shell syntax checks
         run: |
           for f in scripts/*.sh src/etc/rc.d/* src/etc/rc.syshook.d/start/* src/opnsense/scripts/OPNsense/CliProxyApi/*.sh; do

@@ -157,6 +157,8 @@ $capsRs = Capabilities::forVariant('rs');
 assertTrue($capsMain['features']['pprof'] === true, 'main supports pprof');
 assertTrue($capsRs['features']['pprof'] === false, 'rs lacks pprof');
 assertTrue($capsRs['features']['media_relay'] === false, 'rs lacks media relay');
+assertTrue($capsRs['features']['credential_verify'] === false, 'rs lacks credentials/verify');
+assertTrue($capsMain['features']['credential_verify'] === true, 'main has credentials/verify');
 assertTrue(in_array('soonest-reset', $capsRs['routing_strategies'], true), 'rs supports soonest-reset');
 assertTrue(!in_array('soonest-reset', $capsMain['routing_strategies'], true), 'main excludes soonest-reset');
 assertTrue(count($capsRs['limitations']) > 0, 'rs exposes limitations');
@@ -229,6 +231,23 @@ foreach ([
     'app_logs', 'usage_api_keys', 'latest_version', 'cp-snippet-pre', 'cp-creds-tbody'
 ] as $needle) {
     assertTrue(str_contains($volt, $needle), "view wires {$needle}");
+}
+// every mgmtCall endpoint in the view maps to a ManagementController action
+preg_match_all("/mgmtCall\\('(GET|POST)',\\s*'([a-z0-9_]+)'/", $volt, $matches, PREG_SET_ORDER);
+assertTrue(count($matches) >= 20, 'view has management endpoints wired');
+$seen = [];
+foreach ($matches as $m) {
+    $endpoint = $m[2];
+    if (isset($seen[$endpoint])) {
+        continue;
+    }
+    $seen[$endpoint] = true;
+    $method = preg_replace_callback('/_([a-z])/', static fn($x) => strtoupper($x[1]), $endpoint) . 'Action';
+    assertTrue(str_contains($mgmtController, "function {$method}("), "view endpoint {$endpoint} maps to {$method}");
+}
+// service/health/oauth_login/logs endpoints exist in ServiceController
+foreach (['statsAction', 'healthAction', 'startAction', 'stopAction', 'restartAction', 'reconfigureAction', 'logsAction', 'oauthLoginAction'] as $m) {
+    assertTrue(str_contains($serviceController, "function {$m}("), "service controller has {$m}");
 }
 
 // 13. Build tooling fetches/builds and bundles all three variants.

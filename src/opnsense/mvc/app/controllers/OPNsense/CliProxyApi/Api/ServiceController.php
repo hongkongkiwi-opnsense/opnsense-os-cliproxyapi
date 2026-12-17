@@ -220,7 +220,6 @@ class ServiceController extends ApiMutableModelControllerBase
             } else {
                 $body = (string)$result;
             }
-            curl_close($ch);
         } else {
             $ctx = stream_context_create([
                 'http' => ['method' => 'GET', 'header' => implode("\r\n", $headers), 'timeout' => 5, 'ignore_errors' => true],

@@ -147,7 +147,6 @@ class ManagementController extends ApiControllerBase
                 CURLOPT_HTTPHEADER => ['Accept: application/vnd.github+json', 'User-Agent: os-cliproxyapi'],
             ]);
             $raw = curl_exec($ch);
-            curl_close($ch);
         } else {
             $ctx = stream_context_create([
                 'http' => ['timeout' => 10, 'header' => "Accept: application/vnd.github+json\r\nUser-Agent: os-cliproxyapi\r\n"],
@@ -378,7 +377,7 @@ class ManagementController extends ApiControllerBase
             return $this->fail('Invalid provider id');
         }
         $decoded = json_decode($groupsJson, true);
-        if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded) || !array_is_list($decoded)) {
             return $this->fail('Provider groups must be a JSON array');
         }
         $res = $this->client()->request('PUT', 'config/api-keys/' . rawurlencode($provider), json_encode($decoded, JSON_UNESCAPED_SLASHES), 'application/json');
@@ -403,8 +402,8 @@ class ManagementController extends ApiControllerBase
             return $this->fail('POST required');
         }
         $json = $this->postString('aliases_json');
-        $decoded = json_decode($json, true);
-        if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
+        $decoded = json_decode($json);
+        if (json_last_error() !== JSON_ERROR_NONE || !is_object($decoded)) {
             return $this->fail('Model aliases must be a JSON object');
         }
         $res = $this->client()->request('PUT', 'config/oauth/model-alias', json_encode($decoded, JSON_UNESCAPED_SLASHES), 'application/json');

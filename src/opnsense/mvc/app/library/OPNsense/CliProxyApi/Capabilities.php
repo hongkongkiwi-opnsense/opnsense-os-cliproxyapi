@@ -49,6 +49,7 @@ class Capabilities
             'logs_api' => true,
             'usage_api' => true,
             'siwc_bind' => true,
+            'credential_verify' => !$isRs,
             'plugins' => $isRs ? 'partial' : 'full',
             'plugin_store' => $isRs ? 'partial' : 'full',
             'latest_version_api' => !$isRs,
@@ -66,6 +67,7 @@ class Capabilities
                 'No pprof debug endpoint; WebRTC live media relay is not included in the standard release build.',
                 'Plugins and Home support are partial; plugin store support is partial.',
                 'server/latest-version is not served by cliproxy-rs; this UI checks GitHub releases for the variant instead.',
+                'POST /credentials/verify is a newer route not implemented by cliproxy-rs; the Verify button is hidden for this variant.',
                 'No GitHub Copilot OAuth, Google AI Ultra, or CLIProxyAPIPlus-only providers.',
                 'Built-in dashboard is served at /management.html; panel download settings are ignored.',
             ];
