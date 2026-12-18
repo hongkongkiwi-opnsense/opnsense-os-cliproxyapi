@@ -91,7 +91,7 @@ origin: "net/os-cliproxyapi"
 categories: ["net"]
 licenses: ["BSD2CLAUSE", "MIT"]
 comment: "AI API gateway for OPNsense (CLIProxyAPI, CLIProxyAPIPlus, cliproxy-rs)"
-www: "https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi"
+www: "https://github.com/hongkongkiwi-selfhosted/opnsense-os-cliproxyapi"
 maintainer: "andy@starship.nexus"
 prefix: "/"
 abi: "${ABI}"

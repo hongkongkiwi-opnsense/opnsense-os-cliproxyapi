@@ -5,8 +5,8 @@
 **Native OPNsense plugin that runs [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI), [CLIProxyAPIPlus](https://github.com/kaitranntt/CLIProxyAPIPlus), or [cliproxy-rs](https://github.com/vayungodara/cliproxy-rs) as a managed AI API gateway on your firewall. One package bundles all three FreeBSD amd64 binaries; the GUI generates the v8 `config.yaml`, exposes an OPNsense-native Management API console (providers, OAuth/credentials, client keys, model aliases, raw YAML/path config, plugins, logs/usage), and gates capabilities per variant.**
 
 <p>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-cliproxyapi/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-os-cliproxyapi?label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-cliproxyapi/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-selfhosted/opnsense-os-cliproxyapi/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-cliproxyapi/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-selfhosted/opnsense-os-cliproxyapi?label=release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
   <img src="https://img.shields.io/badge/OPNsense-25.1%2B-D94F00.svg" alt="OPNsense 25.1+" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
@@ -94,12 +94,12 @@ flowchart LR
 
 ## Installation
 
-> Package ABI `FreeBSD:14:amd64` (OPNsense 25.1+). Published via [`hongkongkiwi-opnsense/opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages) once the `v*` release is tagged.
+> Package ABI `FreeBSD:14:amd64` (OPNsense 25.1+). Published via [`hongkongkiwi-selfhosted/opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages) once the `v*` release is tagged.
 
 ### Option A — OPNsense package repository (recommended)
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 pkg install -y os-cliproxyapi
 ```
 
@@ -188,9 +188,13 @@ sh scripts/uninstall.sh           # removes plugin files and all three binaries,
 sh scripts/uninstall.sh --purge   # also removes /usr/local/etc/cliproxyapi, /var/db/cliproxyapi, /var/log/cliproxyapi
 ```
 
+## TrueNAS / Docker
+
+Also packaged as a TrueNAS SCALE app in [`truenas-packages`](https://github.com/hongkongkiwi-selfhosted/truenas-packages/tree/main/apps/cliproxyapi), using the upstream `eceasy/cli-proxy-api` image.
+
 ## Related OPNsense Plugins
 
-Part of [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense): [`opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages), [`os-proxycheap`](https://github.com/hongkongkiwi-opnsense/opnsense-os-proxycheap), [`os-stealth-tunnels`](https://github.com/hongkongkiwi-opnsense/opnsense-os-stealth-tunnels).
+Part of [`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted): [`opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages), [`os-proxycheap`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-proxycheap), [`os-stealth-tunnels`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-stealth-tunnels).
 
 ## License
 
