@@ -5,7 +5,7 @@ Native OPNsense plugin for running CLIProxyAPI (router-for-me), CLIProxyAPIPlus
 (kaitranntt fork) or cliproxy-rs (vayungodara Rust rewrite) as an AI API gateway on
 the firewall.
 
-- Package: os-cliproxyapi 1.1.1 (FreeBSD:14:amd64, OPNsense 25.1+)
+- Package: os-cliproxyapi 1.1.2 (FreeBSD:14:amd64, OPNsense 25.1+)
 - Menu: Services -> CLIProxyAPI
   - Overview, Providers, OAuth & Credentials, API Keys, Advanced Config, Settings,
     Diagnostics & Logs

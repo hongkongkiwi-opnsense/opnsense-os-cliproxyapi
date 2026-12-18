@@ -187,7 +187,15 @@ The arbitrary `POST /requests/api-call` endpoint is intentionally not exposed in
 | Built-in dashboard | downloadable panel at `/management.html` | downloadable panel | embedded at `/management.html` |
 | Routing strategies | round-robin, weighted-round-robin, fill-first | same | same + `soonest-reset` (default when unset; template pins `round-robin` unless `rs`) |
 
-`cliproxy-rs` is compiled from source for FreeBSD (no upstream FreeBSD release). Settings it ignores are still valid YAML and survive reloads; the Settings page lists them in the capability warning and omits `pprof` from generated YAML for `rs`.
+`cliproxy-rs` is compiled from source for FreeBSD (no upstream FreeBSD release). Settings it ignores are still valid YAML and survive reloads; the Settings page lists them in the capability warning. Generated YAML for `rs` omits `pprof`, `server.response-compression`, `server.shutdown-timeout` and `routing.cooldown.status-code` to avoid v8.0.35 migration warnings; main/plus emit them normally.
+
+### Logging paths
+
+OPNsense's Syslog template routes the `cliproxyapi` program filter to
+`/var/log/cliproxyapi/cliproxyapi_YYYYMMDD.log`; the Diagnostics service-log viewer reads
+that latest file first and falls back to `/var/log/system/latest.log`. CLI OAuth helper log is
+`/var/log/cliproxyapi/oauth-login.log`; optionally enabled rotating proxy logs live under
+`/var/db/cliproxyapi/logs/`.
 
 ### Built-in dashboard vs OPNsense console
 

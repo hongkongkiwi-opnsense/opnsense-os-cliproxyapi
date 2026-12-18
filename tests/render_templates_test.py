@@ -142,6 +142,10 @@ def main():
         fail("rs soonest-reset not preserved")
     if "pprof" in doc3["observability"]:
         fail("pprof should be omitted for rs")
+    if "response-compression" in doc3["server"] or "shutdown-timeout" in doc3["server"]:
+        fail("newer server keys should be omitted for rs")
+    if "status-code" in doc3["routing"]["cooldown"]:
+        fail("newer cooldown status-code should be omitted for rs")
 
     # 4. non-rs variant: soonest-reset coerced to round-robin.
     gmain = dict(BASE, variant="main", routing_strategy="soonest-reset")

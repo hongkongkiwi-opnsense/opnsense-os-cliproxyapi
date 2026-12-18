@@ -120,7 +120,7 @@ On FreeBSD/OPNsense or the FreeBSD CI VM:
 ```sh
 sh scripts/fetch-binaries.sh        # Go main + plus, checksum-verified into dist/
 sh scripts/build-cliproxy-rs.sh     # Rust cliproxy-rs compiled for FreeBSD amd64
-sh scripts/build-pkg.sh             # emits dist/os-cliproxyapi-1.1.1.pkg
+sh scripts/build-pkg.sh             # emits dist/os-cliproxyapi-1.1.2.pkg
 ```
 
 `build-cliproxy-rs.sh` needs Rust 1.88+ (CI uses FreeBSD `rust` package), `cmake`, `clang`/libclang for bindgen, `perl`, and ~2 GB memory to link.

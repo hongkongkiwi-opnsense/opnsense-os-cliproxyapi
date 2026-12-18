@@ -29,14 +29,18 @@ server:
   host: {{ bind_host|tojson }}
   port: {{ g.get('port', '8317')|int }}
   max-request-body-bytes: {{ g.get('max_request_body_bytes', '0')|int }}
+{% if variant != 'rs' %}
   response-compression:
     enabled: {{ 'true' if (g.get('response_compression_enabled', '1') or '1') == '1' else 'false' }}
     min-bytes: {{ g.get('response_compression_min_bytes', '1024')|int }}
+{% endif %}
 {% if (g.get('github_token', '') or '')|trim != '' %}
   github-token: {{ g.get('github_token', '')|trim|tojson }}
 {% endif %}
   trusted-proxies: [{% for item in (((g.get('trusted_proxies', '') or '').split(','))) if item.strip() %}{{ item.strip()|tojson }}{% if not loop.last %}, {% endif %}{% endfor %}]
+{% if variant != 'rs' %}
   shutdown-timeout: {{ g.get('shutdown_timeout', '0')|int }}
+{% endif %}
   tls:
     enable: {{ 'true' if (g.get('tls_enable', '0') or '0') == '1' else 'false' }}
 {% if (g.get('tls_cert', '') or '')|trim != '' %}
@@ -71,7 +75,9 @@ routing:
     disable-cooling: {{ 'true' if (g.get('routing_cooldown_disable_cooling', '0') or '0') == '1' else 'false' }}
     save-cooldown-status: {{ 'true' if (g.get('routing_cooldown_save_cooldown_status', '0') or '0') == '1' else 'false' }}
     transient-error-cooldown-seconds: {{ g.get('routing_cooldown_transient_error_cooldown_seconds', '0')|int }}
+{% if variant != 'rs' %}
     status-code: {{ g.get('routing_cooldown_status_code', '0')|int }}
+{% endif %}
 
 requests:
   proxy-url: {{ (g.get('requests_proxy_url', '') or '')|trim|tojson }}

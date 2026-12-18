@@ -4,6 +4,18 @@ All notable changes to `os-cliproxyapi` are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-18
+
+### Fixed
+- Service log viewer: read OPNsense's local syslog destination
+  `/var/log/cliproxyapi/cliproxyapi_YYYYMMDD.log` first (the Syslog template routes
+  `cliproxyapi` program messages there), falling back to `/var/log/system/latest.log`.
+  Found during live OPNsense 26.7 / FreeBSD 15.1 testing.
+- `cliproxy-rs` config template no longer emits newer Go v8 settings that cliproxy-rs
+  (v8.0.35 target) comments out with migration warnings: `server.response-compression`,
+  `server.shutdown-timeout` and `routing.cooldown.status-code` are omitted for `rs`
+  (already omitted `pprof`). Main/plus output unchanged.
+
 ## [1.1.1] - 2026-12-17
 
 ### Fixed

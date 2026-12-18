@@ -31,10 +31,19 @@ case "$TARGET" in
         fi
         ;;
     service|*)
-        if [ -f /var/log/system/latest.log ]; then
+        latest=""
+        for f in /var/log/cliproxyapi/cliproxyapi_*.log; do
+            [ -f "$f" ] || continue
+            if [ -z "$latest" ] || [ "$f" -nt "$latest" ]; then
+                latest="$f"
+            fi
+        done
+        if [ -n "$latest" ] && [ -f "$latest" ]; then
+            tail -n "$LINES" "$latest"
+        elif [ -f /var/log/system/latest.log ]; then
             grep -i cliproxyapi /var/log/system/latest.log | tail -n "$LINES" || true
         else
-            echo "No system log found at /var/log/system/latest.log."
+            echo "No CLIProxyAPI syslog found yet (/var/log/cliproxyapi/cliproxyapi_*.log or /var/log/system/latest.log)."
         fi
         ;;
 esac
